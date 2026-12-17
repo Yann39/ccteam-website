@@ -1,0 +1,8 @@
+services:
+  ccteam-website:
+    build: .
+    image: ccteam-website:latest
+    container_name: ccteam-website
+    restart: unless-stopped
+    ports:
+      - "8080:80"

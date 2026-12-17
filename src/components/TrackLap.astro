@@ -1,0 +1,57 @@
+---
+/**
+ * Tracé du circuit de Bresse avec un point qui boucle un tour.
+ * L'animation est pilotée par le chronomètre (voir le script de index.astro)
+ * via les éléments [data-track-path], [data-track-progress] et [data-track-dot].
+ */
+import { BRESSE } from '../assets/bresse-track';
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+const STROKE = 38;
+---
+
+<svg
+  viewBox={`0 0 ${BRESSE.width} ${BRESSE.height}`}
+  class:list={['overflow-visible', className]}
+  role="img"
+  aria-label="Tracé du circuit de Bresse"
+  data-track
+>
+  <!-- Piste -->
+  <path
+    data-track-path
+    d={BRESSE.path}
+    fill="none"
+    stroke="rgb(255 255 255 / 0.14)"
+    stroke-width={STROKE}
+    stroke-linejoin="round"
+  ></path>
+  <!-- Portion déjà parcourue -->
+  <path
+    data-track-progress
+    d={BRESSE.path}
+    fill="none"
+    stroke="currentColor"
+    stroke-width={STROKE}
+    stroke-linejoin="round"
+    stroke-dasharray="0 99999"
+    class="text-flame transition-colors duration-300"
+  ></path>
+  <!-- Ligne de départ / arrivée -->
+  <rect x={BRESSE.start.x - 5} y={BRESSE.start.y - 32} width="10" height="64" rx="2" fill="#fff"></rect>
+  <!-- Pilote -->
+  <!-- Le halo est un dégradé (pas un filtre flou, trop coûteux à recalculer à chaque image) -->
+  <defs>
+    <radialGradient id="track-dot-halo">
+      <stop offset="0.25" stop-color="#ed3b18" stop-opacity="0.75"></stop>
+      <stop offset="1" stop-color="#ed3b18" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+  <g data-track-dot transform={`translate(${BRESSE.start.x} ${BRESSE.start.y})`}>
+    <circle r="85" fill="url(#track-dot-halo)"></circle>
+    <circle r="27" fill="#fff"></circle>
+  </g>
+</svg>

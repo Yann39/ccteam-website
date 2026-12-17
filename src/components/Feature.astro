@@ -1,0 +1,57 @@
+---
+import type { ImageMetadata } from 'astro';
+import Phone from './Phone.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  points: string[];
+  screens: { src: ImageMetadata; alt: string }[];
+  reverse?: boolean;
+}
+const { eyebrow, title, points, screens, reverse = false } = Astro.props;
+---
+
+<div class="grid items-center gap-12 py-14 md:grid-cols-2 md:gap-16 md:py-20">
+  <div class:list={['flex justify-center', reverse && 'md:order-2']} data-reveal={reverse ? 'right' : 'left'}>
+    <div class="relative flex items-center justify-center">
+      <div class="absolute inset-0 -z-10 scale-110 rounded-full bg-sky-app-500/20 blur-3xl"></div>
+      {
+        screens.length > 1 && (
+          <Phone
+            src={screens[1].src}
+            alt={screens[1].alt}
+            class={`absolute hidden scale-90 opacity-95 sm:block ${reverse ? '-translate-x-28 -rotate-6' : 'translate-x-28 rotate-6'}`}
+          />
+        )
+      }
+      <Phone
+        src={screens[0].src}
+        alt={screens[0].alt}
+        class={`relative z-10 ${screens.length > 1 ? (reverse ? 'sm:translate-x-14' : 'sm:-translate-x-14') : ''}`}
+      />
+    </div>
+  </div>
+
+  <div data-reveal={reverse ? 'left' : 'right'}>
+    <p class="mb-3 inline-flex items-center gap-2 rounded-full bg-brand px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">
+      {eyebrow}
+    </p>
+    <h3 class="text-3xl font-black leading-tight text-white md:text-4xl">{title}</h3>
+    <p class="mt-4 text-lg leading-relaxed text-white/70"><slot /></p>
+    <ul class="mt-6 space-y-3">
+      {
+        points.map((p) => (
+          <li class="flex items-start gap-3">
+            <span class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-flame text-white">
+              <svg viewBox="0 0 20 20" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                <path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="text-white/85">{p}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>

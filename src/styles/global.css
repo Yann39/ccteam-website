@@ -1,0 +1,263 @@
+@import 'tailwindcss';
+
+/* ---------- Thème repris de l'application ---------- */
+@theme {
+  --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  --font-chrono: 'AlarmClock', ui-monospace, monospace;
+
+  /* Rouge de la barre d'application (Material red 700) et rouge du logo */
+  --color-brand: #d32f2f;
+  --color-brand-dark: #b71c1c;
+  --color-flame: #ed3b18;
+
+  /* Bleus des fonds et des cartes (Material blue) */
+  --color-sky-app-50: #e3f2fd;
+  --color-sky-app-100: #bbdefb;
+  --color-sky-app-200: #90caf9;
+  --color-sky-app-300: #64b5f6;
+  --color-sky-app-500: #2196f3;
+  --color-sky-app-700: #1976d2;
+  --color-sky-app-900: #0d47a1;
+
+  --color-ink: #0b1524;
+  --color-asphalt: #0a0f18;
+  --color-carbon: #111927;
+}
+
+@font-face {
+  font-family: 'AlarmClock';
+  src: url('/fonts/alarmclock.ttf') format('truetype');
+  font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #fff;
+  background: var(--color-asphalt);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Damier d'arrivée */
+.checkered {
+  background-image:
+    linear-gradient(45deg, currentColor 25%, transparent 25%, transparent 75%, currentColor 75%),
+    linear-gradient(45deg, currentColor 25%, transparent 25%, transparent 75%, currentColor 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Séparateur : fin trait rouge qui s'estompe sur les côtés */
+.glow-line {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-flame) 50%, transparent);
+  box-shadow: 0 0 18px 1px rgb(237 59 24 / 0.45);
+}
+
+/* ---------- Animations au scroll ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform;
+}
+[data-reveal='left'] {
+  transform: translate3d(-48px, 0, 0);
+}
+[data-reveal='right'] {
+  transform: translate3d(48px, 0, 0);
+}
+[data-reveal='zoom'] {
+  transform: scale(0.9);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* Une fois l'apparition terminée, on libère le calque graphique réservé à l'animation */
+[data-reveal].is-revealed {
+  will-change: auto;
+}
+
+/* Sans JavaScript, tout reste visible */
+html:not(.js) [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Scène 3D du hero ---------- */
+.hero-scene {
+  perspective: 1400px;
+}
+/*
+ * Tous les mouvements de la scène sont des animations ou transitions CSS de
+ * « transform » / « translate » : elles sont exécutées par la carte graphique,
+ * sans script ni redessin à chaque image.
+ */
+/* Inclinaison qui suit la souris (la cible est posée par le script, la transition lisse) */
+.hero-tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
+}
+/* Balancement lent et continu */
+.hero-stage {
+  transform-style: preserve-3d;
+  transform: rotateX(5deg) rotateY(-14deg);
+  animation: hero-sway 7s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes hero-sway {
+  from {
+    transform: rotateX(4deg) rotateY(-20deg);
+  }
+  to {
+    transform: rotateX(6.5deg) rotateY(-8deg);
+  }
+}
+.hero-phone,
+.phone-solid,
+.phone-solid .phone-body {
+  transform-style: preserve-3d;
+}
+/* Fige la netteté des calques : sans cela le navigateur les redessine quand la perspective change */
+.phone-solid,
+.phone-solid .phone-body,
+.phone-solid .phone-body > span {
+  will-change: transform;
+}
+/*
+ * Mode allégé : posé par le script quand le navigateur n'a pas d'accélération
+ * matérielle ou n'arrive pas à suivre. La scène reste en 3D mais ne bouge plus.
+ */
+.lite .hero-stage,
+.lite .animate-float {
+  animation: none;
+}
+.lite .hero-tilt {
+  transition: none;
+  transform: none !important;
+}
+/* Hors de l'écran, tout est mis en pause */
+.hero-scene.is-paused .hero-stage,
+.hero-scene.is-paused .animate-float {
+  animation-play-state: paused;
+}
+.hero-phone-left {
+  transform: translate3d(-36px, 0, -130px) rotateY(26deg) scale(0.86);
+}
+.hero-phone-right {
+  transform: translate3d(36px, 0, -130px) rotateY(-26deg) scale(0.86);
+}
+.hero-phone-center {
+  transform: translateZ(50px);
+}
+.hero-phone-left .phone-solid {
+  --float-delay: -2s;
+}
+.hero-phone-right .phone-solid {
+  --float-delay: -4s;
+}
+/* Reflet fixe sur l'écran (statique pour ne rien redessiner pendant l'animation) */
+.phone-glare {
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.14) 44%,
+    rgb(255 255 255 / 0.03) 52%,
+    transparent 64%
+  );
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -14px;
+  }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 60s linear infinite;
+}
+.marquee:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes speedline {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(220vw) skewX(-20deg);
+  }
+}
+.speedline {
+  position: absolute;
+  height: 2px;
+  width: 30vw;
+  background: linear-gradient(to right, transparent, rgb(255 255 255 / 0.8), transparent);
+  animation: speedline 3.2s linear infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-float,
+  .animate-marquee,
+  .speedline,
+  .hero-stage {
+    animation: none;
+  }
+  .hero-tilt {
+    transition: none;
+  }
+}
+
+/* ---------- Pages légales ---------- */
+.prose-legal h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  color: #fff;
+}
+.prose-legal p,
+.prose-legal ul {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+}
+.prose-legal ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.prose-legal a {
+  color: var(--color-sky-app-300);
+  text-decoration: underline;
+}

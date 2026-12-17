@@ -1,0 +1,50 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { LEGAL, SITE } from '../config';
+---
+
+<Legal title="Mentions légales" description="Mentions légales du site et de l'application mobile CCTeam.">
+  <h2 style="margin-top:0">Éditeur</h2>
+  <p>
+    Le présent site et l'application mobile CCTeam sont édités par&nbsp;:<br />
+    <strong>{LEGAL.publisher}</strong><br />
+    {LEGAL.address}<br />
+    Contact&nbsp;: <a href={`mailto:${LEGAL.contactEmail}`}>{LEGAL.contactEmail}</a>
+  </p>
+
+  <h2>Hébergement</h2>
+  <p>{LEGAL.host}.</p>
+
+  <h2>Application mobile</h2>
+  <p>
+    L'application CCTeam est distribuée gratuitement sur
+    <a href={SITE.playStoreUrl} target="_blank" rel="noopener">Google Play</a>. Son utilisation est réservée aux
+    membres du club disposant d'un compte.
+  </p>
+  <p>
+    L'application est un logiciel libre, distribué selon les termes de la licence publique générale GNU
+    (GPL), version 3 ou ultérieure. Elle est fournie «&nbsp;en l'état&nbsp;», sans garantie d'aucune sorte.
+  </p>
+
+  <h2>Propriété intellectuelle</h2>
+  <p>
+    Le nom et le logo CCTeam, ainsi que les textes et visuels de ce site, sont la propriété de leur éditeur, sauf
+    mention contraire. Toute reproduction sans autorisation préalable est interdite.
+  </p>
+  <p>
+    Google Play et le logo Google Play sont des marques de Google LLC. Les autres marques citées appartiennent à
+    leurs propriétaires respectifs.
+  </p>
+
+  <h2>Responsabilité</h2>
+  <p>
+    Les informations publiées sur ce site sont fournies à titre indicatif. L'éditeur s'efforce d'en assurer
+    l'exactitude mais ne saurait être tenu responsable d'erreurs, d'omissions ou d'une indisponibilité du service.
+  </p>
+
+  <h2>Données personnelles</h2>
+  <p>
+    Le traitement des données personnelles est décrit dans la
+    <a href="/confidentialite">politique de confidentialité</a>.
+  </p>
+</Legal>

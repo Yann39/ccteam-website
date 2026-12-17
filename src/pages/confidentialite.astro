@@ -1,0 +1,88 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { LEGAL } from '../config';
+---
+
+<Legal
+  title="Politique de confidentialité"
+  description="Politique de confidentialité du site et de l'application mobile CCTeam."
+>
+  <p>
+    Cette politique décrit les données personnelles traitées par l'application mobile CCTeam et par le présent
+    site, ainsi que vos droits.
+  </p>
+
+  <h2>Responsable du traitement</h2>
+  <p>
+    {LEGAL.publisher} — <a href={`mailto:${LEGAL.contactEmail}`}>{LEGAL.contactEmail}</a>
+  </p>
+
+  <h2>Données traitées par l'application</h2>
+  <p>L'application est réservée aux membres du club. Les données suivantes sont enregistrées&nbsp;:</p>
+  <ul>
+    <li><strong>Compte</strong>&nbsp;: nom, prénom, adresse e-mail, numéro de téléphone, photo de profil (facultative), numéro de pilote.</li>
+    <li><strong>Vie du club</strong>&nbsp;: statut de membre, rôle au bureau, cotisations, inscriptions aux roulages.</li>
+    <li><strong>Activité</strong>&nbsp;: motos, équipements et entretiens saisis, chronos enregistrés, mentions «&nbsp;j'aime&nbsp;» sur les actualités.</li>
+    <li><strong>Technique</strong>&nbsp;: identifiant de l'appareil servant à sécuriser la connexion, jeton de notification push.</li>
+  </ul>
+  <p>
+    L'application ne collecte pas votre position géographique, ne contient pas de publicité et n'intègre aucun
+    outil de suivi publicitaire.
+  </p>
+
+  <h2>Finalités</h2>
+  <ul>
+    <li>Vous authentifier et sécuriser l'accès à votre compte.</li>
+    <li>Faire fonctionner les services du club&nbsp;: calendrier, inscriptions, chronos, annuaire des membres, galerie.</li>
+    <li>Vous envoyer les notifications que vous avez acceptées (rappels de roulage ou d'entretien, actualités).</li>
+  </ul>
+
+  <h2>Visibilité des données</h2>
+  <p>
+    Votre profil (nom, numéro de pilote, coordonnées, motos, roulages et chronos) est visible par les autres
+    membres connectés du club. Il n'est pas accessible au public.
+  </p>
+
+  <h2>Hébergement et destinataires</h2>
+  <p>
+    Les données sont stockées de manière sécurisée sur un serveur situé en Suisse et sont protégées par la loi
+    fédérale suisse sur la protection des données (LPD) et son ordonnance (OPDo). Elles ne sont ni vendues ni
+    communiquées à des tiers.
+  </p>
+  <p>
+    L'envoi des notifications push repose sur le service Firebase Cloud Messaging de Google, qui traite à cette
+    fin un jeton technique associé à votre appareil.
+  </p>
+
+  <h2>Données stockées sur votre appareil</h2>
+  <p>
+    Seuls votre adresse e-mail et un secret technique lié à l'appareil sont conservés sur votre téléphone, à des
+    fins d'authentification.
+  </p>
+
+  <h2>Durée de conservation</h2>
+  <p>
+    Vos données sont conservées tant que votre compte est actif. Elles sont supprimées à la suppression du
+    compte.
+  </p>
+
+  <h2>Vos droits et suppression du compte</h2>
+  <p>
+    Vous pouvez à tout moment consulter et modifier vos informations depuis l'application. Vous disposez
+    également d'un droit d'accès, de rectification, d'effacement et d'opposition.
+  </p>
+  <p>
+    Pour exercer ces droits ou demander la suppression de votre compte et des données associées, écrivez à
+    <a href={`mailto:${LEGAL.contactEmail}`}>{LEGAL.contactEmail}</a>.
+  </p>
+
+  <h2>Le présent site</h2>
+  <p>
+    Ce site est purement informatif&nbsp;: il n'utilise ni cookie, ni outil de mesure d'audience, ni service
+    tiers chargé depuis votre navigateur. Comme tout serveur web, l'hébergement peut conserver des journaux
+    techniques (adresse IP, date, page demandée) pendant une durée limitée, à des fins de sécurité.
+  </p>
+
+  <h2>Modifications</h2>
+  <p>Cette politique peut être mise à jour. La date de dernière modification figure en haut de la page.</p>
+</Legal>

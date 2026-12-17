@@ -1,0 +1,39 @@
+---
+import logo from '../assets/logos/ccteam_logo_horizontal_red_white.svg';
+import { SITE } from '../config';
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-asphalt text-white/70">
+  <div class="glow-line"></div>
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <div class="inline-block rounded-2xl bg-white p-3">
+        <img src={logo.src} alt="CCTeam" width="150" height="80" class="h-16 w-auto" loading="lazy" />
+      </div>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed">
+        L'application mobile du club de moto sur circuit CCTeam. Roulages, chronos, circuits et vie du club, dans votre poche.
+      </p>
+    </div>
+    <div>
+      <h2 class="mb-3 text-sm font-bold uppercase tracking-widest text-white">Le site</h2>
+      <ul class="space-y-2 text-sm">
+        <li><a class="hover:text-white" href="/#fonctionnalites">Fonctionnalités</a></li>
+        <li><a class="hover:text-white" href="/#chronos">Chronos</a></li>
+        <li><a class="hover:text-white" href="/#circuits">Circuits</a></li>
+        <li><a class="hover:text-white" href="/#apercu">Aperçu</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="mb-3 text-sm font-bold uppercase tracking-widest text-white">Informations</h2>
+      <ul class="space-y-2 text-sm">
+        <li><a class="hover:text-white" href={SITE.playStoreUrl} target="_blank" rel="noopener">Google Play</a></li>
+        <li><a class="hover:text-white" href="/mentions-legales">Mentions légales</a></li>
+        <li><a class="hover:text-white" href="/confidentialite">Politique de confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-5 text-center text-xs text-white/50">
+    © {year} CCTeam. Google Play et le logo Google Play sont des marques de Google LLC.
+  </div>
+</footer>

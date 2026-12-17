@@ -1,0 +1,26 @@
+---
+import { SITE } from '../config';
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<a
+  href={SITE.playStoreUrl}
+  target="_blank"
+  rel="noopener"
+  class:list={[
+    'group inline-flex items-center gap-3 rounded-xl bg-brand px-5 py-3 text-white shadow-xl shadow-brand/30 transition duration-300 hover:-translate-y-1 hover:bg-brand-dark hover:shadow-2xl hover:shadow-brand/40',
+    className,
+  ]}
+  aria-label="Télécharger CCTeam sur Google Play"
+>
+  <svg viewBox="0 0 24 24" class="h-8 w-8 transition-transform duration-300 group-hover:scale-110" aria-hidden="true">
+    <path d="M4 2.8v18.4c0 .6.7 1 1.2.7L21 12.7c.5-.3.5-1.1 0-1.4L5.2 2.1C4.700 1.800 4 2.200 4 2.800z" fill="currentColor"></path>
+  </svg>
+  <span class="text-left leading-tight">
+    <span class="block text-[11px] uppercase tracking-wider text-white/80">Disponible sur</span>
+    <span class="block text-xl font-medium">Google Play</span>
+  </span>
+</a>

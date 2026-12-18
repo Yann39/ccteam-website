@@ -1,8 +1,24 @@
+# Pinned : Compose otherwise names the project after the directory holding this file, which is "website" once cloned
+# into /opt/apps/ccteam/website on the server, but "ccteam-website" anywhere else. Pinning it keeps the Compose
+# commands (ps, logs, down) targeting the same project wherever the repository sits
+name: ccteam-website
+
 services:
+
   ccteam-website:
-    build: .
+    build:
+      context: ./
     image: ccteam-website:latest
     container_name: ccteam-website
     restart: unless-stopped
-    ports:
-      - "8080:80"
+    # Nothing published on the host : the static files are served by the Caddy server of the image, on the port 80 of
+    # the container, and Traefik reaches it by container name on the public network. To try the image on its own,
+    # without Traefik : docker build -t ccteam-website . && docker run --rm -p 8080:80 ccteam-website
+    networks:
+      - traefik-public-net
+
+networks:
+
+  traefik-public-net:
+    name: traefik-public-net
+    external: true

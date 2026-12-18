@@ -100,5 +100,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
         update();
       }
     </script>
+
+    <!-- GoatCounter : le compteur est servi par l'hôte du site lui-même (routeur ccteam-goatcounter côté
+         Traefik), donc en première partie : les bloqueurs de publicité le laissent passer. -->
+    <script is:inline data-goatcounter="/count" async src="/count.js"></script>
   </body>
 </html>

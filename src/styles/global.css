@@ -35,6 +35,15 @@ html {
   scroll-padding-top: 4.5rem;
 }
 
+/* Rien ne doit élargir la page : les éléments [data-reveal] décalés sur le côté avant
+   leur apparition créaient sinon un défilement horizontal sur mobile.
+   « clip » doit être posé sur html ET body : sur body seul, la règle est reportée
+   sur la fenêtre et les navigateurs mobiles laissent quand même la page s'élargir. */
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   font-family: var(--font-sans);
   color: #fff;

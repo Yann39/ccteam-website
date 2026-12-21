@@ -105,9 +105,8 @@ Both modes can be forced with a query parameter :
 
 Notes :
 
-- The `.png` screenshots (1080×2340) come from the Play Store listing, the `.jpg` ones (277×600) from the `doc` folder
-  of the **ccteam-flutter** repository. To update a screenshot, simply replace the file, optimized versions are
-  generated at build time.
+- The screenshots are 1080×2340 `.jpg` files. To update a screenshot, simply replace the file, optimized versions
+  are generated at build time.
 - A picture added to `src/assets/tracks/` automatically appears in the scrolling track banner.
 - The Bresse track path was computed from the `bresse_track` glyph of the application icon font.
 
